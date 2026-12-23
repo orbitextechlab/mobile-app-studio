@@ -56,6 +56,8 @@ The skill runs eight phases in order. It never skips to fixing before it underst
 - **Design system:** uses the existing tokens and never invents random values.
 - **Hierarchy:** the most important thing on each screen is what the eye sees first; no competing CTAs.
 - **Mobile:** touch targets, safe areas, keyboard, gestures, small and large screens, dynamic text.
+- **iPhone and iPhone Duo:** every screen on a regular iPhone, and on the Duo folded, open in landscape and open in portrait. Nothing under the camera and clock, no grey frame around sheets, two columns that meet on the fold.
+- **Languages:** no screen that mixes two languages, natural units and terms, right-to-left layouts.
 - **Platform conventions:** feels native on iOS and Android.
 - **Microcopy:** concise, action-oriented, consistent terminology.
 - **States:** default, pressed, disabled, loading, success, error, empty, selected; the list and form states.
@@ -152,6 +154,7 @@ mobile-app-studio/
     ├── device-qa-playbook.md             # Driving the iOS simulator, Android emulator and dev servers
     ├── report-template.md                # Audit report structure and final reply format
     ├── common-findings.md                # Issues that keep recurring in mobile apps, with the usual fixes
+    ├── iphone-and-duo.md                 # Regular iPhone and iPhone Duo: sizes, checks per state, SwiftUI fixes
     └── flow-coverage.md                  # Flow inventory, data states, out-of-app surfaces, coverage matrix
 ```
 
@@ -176,6 +179,18 @@ Yes: `/mobile-app-studio --report-only`.
 Only with a strong technical reason. It uses what the project already has, for example Reanimated, Flutter's animation APIs or SwiftUI animations.
 
 ## Changelog
+
+### v1.5.0
+
+- **iPhone and iPhone Duo.** A new `references/iphone-and-duo.md`: window sizes, what the camera and clock take away, checks for the regular iPhone and for the Duo folded and open, folding in the middle of a task, and SwiftUI fixes that were run on both phones. The report gains a table of screens against device states.
+- **Common findings from a full audit of a finance app on both phones,** with new sections for tap areas, languages and regions, and first run and tours. Among them:
+  - decoration that steals taps from the buttons above it;
+  - one wide row that shifts the whole page sideways;
+  - amounts that lose their last digit to the next line;
+  - built-in names, placeholders and dates left in another language;
+  - tour cards that cover their target, and tours that stop halfway;
+  - a layout loop that freezes the app on one phone model.
+- **Two rules when fixing:** fix every place built the same way, not only the reported screen; and keep what already worked.
 
 ### v1.3.0
 

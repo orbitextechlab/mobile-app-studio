@@ -16,6 +16,14 @@ The audit is done on a running app, not from source code. Screens must be seen, 
   - After replacing image assets, terminate and relaunch the app.
 - **Native build problems:** CocoaPods may need `LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8`.
 
+## iPhone Duo simulator
+
+- Read the hinge with `posture` first. Test closed, half open and open with `set_posture`, and take a new screenshot after every move, because the lit screen and its coordinates change.
+- `rotate` gives the open phone in portrait. That is a third layout, not a variant of landscape.
+- `simctl io <udid> recordVideo` needs `--display` on the Duo, which has two screens. The error message without it says so.
+- Put the hinge and the rotation back as they were when you finish.
+- What to check in each state is in `iphone-and-duo.md`.
+
 ## Android emulator
 
 - `adb devices`, `adb shell input tap x y`, `adb shell input swipe x1 y1 x2 y2 ms`, `adb shell input text '...'`, `adb exec-out screencap -p > shot.png`.

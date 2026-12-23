@@ -17,6 +17,11 @@ Date · Device and OS · Build / how it was run
 
 Totals: N flows, N complete, N fixed, N need a decision, N not testable (each with what was tried).
 
+## Device states (iOS)
+| Screen | iPhone | Duo folded | Duo open, landscape | Duo open, portrait |
+
+Mark each cell OK, the finding's number, or "not checked" with the reason.
+
 ## Flow issues
 | # | Issue | Screen | Why it matters | Fix | P |
 
