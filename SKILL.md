@@ -2,13 +2,13 @@
 name: mobile-app-studio
 description: "Pre-launch review of any mobile app, run in sequence as a Senior Mobile UI/UX Designer, Product Designer, UX QA Engineer and Senior Mobile Motion Designer: use the app on a simulator or emulator like a first-time user, audit flows, UI, consistency, design system, accessibility and motion, fix the issues in code, re-test on the device, then do a second pass until the app is launch quality."
 user-invocable: true
-when_to_use: "Use when the user asks to review, audit, polish or QA a mobile app's UI/UX or animation, or to test every flow of the app end to end (e.g. 'kiểm tra lại dự án', 'chạy tất cả luồng trong app', 'test hết toàn app', 'audit UI/UX', 'make it production quality', 'review like a senior designer'). Works for Expo/React Native, Flutter, SwiftUI/UIKit and Android."
+when_to_use: "Use when the user asks to review, audit, polish or QA a mobile app's UI/UX or animation, to test every flow of the app end to end, or to check or adapt its layout on iPhone and the folding iPhone Duo (e.g. 'kiểm tra lại dự án', 'chạy tất cả luồng trong app', 'test hết toàn app', 'audit UI/UX', 'make it production quality', 'review like a senior designer', 'test layout trên iPhone Duo'). Works for Expo/React Native, Flutter, SwiftUI/UIKit and Android."
 category: frontend
-keywords: [ux-audit, ui-review, mobile, qa, flow-coverage, e2e, widgets, motion, animation, accessibility, design-system, simulator]
+keywords: [ux-audit, ui-review, mobile, qa, flow-coverage, e2e, widgets, motion, animation, accessibility, design-system, simulator, iphone-duo, foldable]
 argument-hint: "[scope: whole app | screen or flow] [--flows] [--report-only] [--no-motion]"
 metadata:
   author: Orbitex Lab
-  version: "1.3.0"
+  version: "1.5.0"
 ---
 
 # Mobile App Studio — UX & Motion Audit
@@ -42,7 +42,8 @@ Run the phases below **in order**. Do not skip ahead to fixing before the produc
 
 1. Detect the stack (`package.json`, `pubspec.yaml`, `*.xcodeproj`, `build.gradle`), the run command, and the docs and design-system files (`README`, `docs/`, theme or tokens files, a design-guidelines doc).
 2. Get the app running on a simulator or emulator. See `references/device-qa-playbook.md` for driving the iOS simulator, the Android emulator and dev servers. Reuse a running dev server; do not start duplicates.
-3. Record the baseline: typecheck, lint and tests. Any failures that already exist belong to the baseline and are not yours.
+3. For an iOS app, list the device states to cover: a regular iPhone, and the iPhone Duo folded, open in landscape and open in portrait. `references/iphone-and-duo.md` has their sizes and the order of work.
+4. Record the baseline: typecheck, lint and tests. Any failures that already exist belong to the baseline and are not yours.
 
 ## Phase 1 — Understand the product
 
@@ -69,6 +70,8 @@ Follow `references/ux-audit-checklist.md` §1–2. For each important flow:
 
 Walk complete journeys, for example home → tab → list → detail → back, and home → create → form → validation → submit → success. Then walk **every flow in the inventory** in the data states from `references/flow-coverage.md` (fresh install, one item, many items, long text, longest generated label, completed, missing target, permission denied, interrupted), including the out-of-app surfaces, and fill in the coverage matrix. Verify persistence in the app's storage, not only on screen. Take a screenshot of every screen and state, and a full-resolution crop of each screen's boundaries: header to first content, card and widget edges, the inside of every button, pill and chip, and the bottom area. Read the source of each screen alongside it, so you know the owner of every problem.
 
+For an iOS app, repeat the walk on the iPhone Duo with the checks in `references/iphone-and-duo.md`: every screen, sheet, tour step and full-screen cover, folded and open. The Duo gets its own layout, not the phone layout scaled.
+
 ## Phase 3 — Audit and write the report
 
 Go through every checklist in `references/ux-audit-checklist.md`: consistency, spacing, alignment (the bottom tab bar especially), components, design system, hierarchy, friction, mobile, platform, microcopy, states, accessibility and perceived performance. Unless `--no-motion` is set, also go through `references/motion-audit-checklist.md`.
@@ -94,11 +97,13 @@ Work P0 → P1 → P2 → P3. Don't spend time on a 2px nudge while a flow is br
 4. No hacks and no arbitrary pixel offsets.
 5. No duplicated logic. When two components represent the same concept and have drifted apart, pick the canonical one and consolidate.
 6. Preserve business logic, API behaviour and the navigation architecture, unless the flow itself is wrong.
-7. Use the project's existing animation library for motion. Build reusable motion primitives rather than one-off animations.
+7. When one screen shows a defect, search the source for every place built the same way and fix them together, in the shared component if there is one.
+8. Keep what already worked. Put the new screenshot beside the old one: a fix that adds information must not drop the picture, the size or the character people liked.
+9. Use the project's existing animation library for motion. Build reusable motion primitives rather than one-off animations.
 
 ## Phase 5 — Re-test on the device (mandatory)
 
-Re-run the original flows and every flow marked Fixed in the coverage matrix, and check every modified screen. Relaunch the app before re-testing; a Fast Refresh after an error can keep running old code. Cover navigation and back, the keyboard, different content lengths, and the empty, loading and error states. Check the tab bar and alignment, re-check every boundary in full-resolution crops (not downscaled screenshots), and look for regressions. Perform each changed animation at normal speed; screenshots alone cannot judge motion. Run typecheck, lint and tests, and compare them with the baseline.
+Re-run the original flows and every flow marked Fixed in the coverage matrix, and check every modified screen. Relaunch the app before re-testing; a Fast Refresh after an error can keep running old code. Cover navigation and back, the keyboard, different content lengths, and the empty, loading and error states. Check the tab bar and alignment, re-check every boundary in full-resolution crops (not downscaled screenshots), and look for regressions. After any change made for the iPhone Duo, re-test the regular iPhone as well, because the same code runs there. Perform each changed animation at normal speed; screenshots alone cannot judge motion. Run typecheck, lint and tests, and compare them with the baseline.
 
 ## Phase 6 — Second pass
 
@@ -122,4 +127,5 @@ Append the final results to the report file. If the project keeps a plan or jour
 - `references/device-qa-playbook.md`: how to run, drive and screenshot apps per platform, and verification habits.
 - `references/report-template.md`: the structure of the audit report.
 - `references/common-findings.md`: issues that recur across mobile apps and their usual fixes.
+- `references/iphone-and-duo.md`: the regular iPhone and the iPhone Duo (folded, open): sizes, checks for each state, folding in the middle of a task, and tested SwiftUI fixes.
 - `references/flow-coverage.md`: building the flow inventory, the data states to walk, out-of-app surfaces, the coverage matrix, and the definition of a complete flow.
